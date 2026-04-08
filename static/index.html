@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">&#9776;</span>
+        <span class="logo-text">WarehouseDB</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active">
+            <span class="nav-icon">&#9632;</span> Inventory
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="breadcrumb">warehouse.db</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb">products</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-refresh" id="btnRefresh" title="Refresh">&#8635; Refresh</button>
+        </div>
+      </header>
+
+      <!-- Query bar -->
+      <div class="query-bar">
+        <span class="query-label">SELECT</span>
+        <span class="query-text">* FROM products</span>
+        <span class="row-count" id="rowCount">— rows</span>
+      </div>
+
+      <!-- Table area -->
+      <div class="table-wrap">
+        <div id="statusMsg" class="status-msg">Loading…</div>
+        <table id="inventoryTable" class="data-table hidden">
+          <thead>
+            <tr>
+              <th>id</th>
+              <th>name</th>
+              <th>category</th>
+              <th>sku</th>
+              <th>price</th>
+              <th>quantity</th>
+              <th>reorder_lvl</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Status bar -->
+      <footer class="statusbar" id="statusBar">Connecting…</footer>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
